@@ -1,6 +1,6 @@
 name: Release the desktop app
 
-# Builds Celestical's desktop app from its (private) source and publishes the installers here.
+# Builds Celestical's desktop app, and Celestical Business, from their (private) source and publishes the installers here.
 # Start it from the Actions tab, or: gh workflow run release.yml -R jamesrobertcrisp-code/Celestical-Releases -f ref=main
 #
 # The source is read with a deploy key that can only read that one repository (secret APP_DEPLOY_KEY). The release is
@@ -82,6 +82,12 @@ jobs:
       - run: npx electron-builder ${{ matrix.target }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      # Celestical Business, its own app from the same build (28/12/2026): its own name, icon, installers
+      # (Celestical-Business-…) and update files (business*.yml). Skipped for a version of the app without it.
+      - if: hashFiles('electron-builder.business.cjs') != ''
+        run: npx electron-builder ${{ matrix.target }} --config electron-builder.business.cjs --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - uses: actions/upload-artifact@v4
         with:
           name: celestical-${{ runner.os }}
@@ -93,6 +99,7 @@ jobs:
             release/*.exe
             release/*.blockmap
             release/latest*.yml
+            release/business*.yml
           if-no-files-found: error
 
   publish:
@@ -113,5 +120,5 @@ jobs:
             gh release upload "$tag" out/* --repo "$GITHUB_REPOSITORY" --clobber
           else
             gh release create "$tag" out/* --repo "$GITHUB_REPOSITORY" --title "Celestical ${{ needs.check.outputs.version }}" --latest \
-              --notes "Celestical ${{ needs.check.outputs.version }} for Mac, Windows and Linux. See the README for which file is yours. Windows and the Linux AppImage update themselves from here on."
+              --notes "Celestical ${{ needs.check.outputs.version }} for Mac, Windows and Linux, and Celestical Business (the files named Celestical-Business-…). See the README for which file is yours. Windows and the Linux AppImage update themselves from here on."
           fi

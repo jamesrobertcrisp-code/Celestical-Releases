@@ -13,6 +13,19 @@ installers and the files the app reads to update itself. The newest is always un
 | Linux, .deb | [Celestical-linux-amd64.deb](https://github.com/jamesrobertcrisp-code/Celestical-Releases/releases/latest/download/Celestical-linux-amd64.deb) |
 | Linux on ARM, AppImage | [Celestical-linux-arm64.AppImage](https://github.com/jamesrobertcrisp-code/Celestical-Releases/releases/latest/download/Celestical-linux-arm64.AppImage) |
 
+## Celestical Business
+
+Mail, clients, calls and invoices, as an app of its own on the same account.
+
+| System | Download |
+| --- | --- |
+| Mac, Apple silicon (M1 and later) | [Celestical-Business-mac-arm64.dmg](https://github.com/jamesrobertcrisp-code/Celestical-Releases/releases/latest/download/Celestical-Business-mac-arm64.dmg) |
+| Mac, Intel | [Celestical-Business-mac-x64.dmg](https://github.com/jamesrobertcrisp-code/Celestical-Releases/releases/latest/download/Celestical-Business-mac-x64.dmg) |
+| Windows | [Celestical-Business-Setup.exe](https://github.com/jamesrobertcrisp-code/Celestical-Releases/releases/latest/download/Celestical-Business-Setup.exe) |
+| Linux, AppImage | [Celestical-Business-linux-x86_64.AppImage](https://github.com/jamesrobertcrisp-code/Celestical-Releases/releases/latest/download/Celestical-Business-linux-x86_64.AppImage) |
+| Linux, .deb | [Celestical-Business-linux-amd64.deb](https://github.com/jamesrobertcrisp-code/Celestical-Releases/releases/latest/download/Celestical-Business-linux-amd64.deb) |
+| Linux on ARM, AppImage | [Celestical-Business-linux-arm64.AppImage](https://github.com/jamesrobertcrisp-code/Celestical-Releases/releases/latest/download/Celestical-Business-linux-arm64.AppImage) |
+
 ## Opening it the first time
 
 The builds are not signed with a paid certificate, so each system asks once.
