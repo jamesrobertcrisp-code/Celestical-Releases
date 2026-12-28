@@ -49,12 +49,18 @@ jobs:
           - os: macos-latest
             target: --mac
             native: mac-arm64 mac-x64
+            app: release/mac-arm64/Celestical.app/Contents/MacOS/Celestical
+            business: release/mac-arm64/Celestical Business.app/Contents/MacOS/Celestical Business
           - os: ubuntu-latest
             target: --linux
             native: linux-x64 linux-arm64
+            app: release/linux-unpacked/celestical
+            business: release/linux-unpacked/celestical-business
           - os: windows-latest
             target: --win
             native: win-x64
+            app: release/win-unpacked/Celestical.exe
+            business: release/win-unpacked/Celestical Business.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -82,12 +88,27 @@ jobs:
       - run: npx electron-builder ${{ matrix.target }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      # Opens the app just built, once, on this system, and fails if it does not start (scripts/smoke-desktop.mjs).
+      # Before Business is packed: on Linux both use the same unpacked folder.
+      - if: hashFiles('scripts/smoke-desktop.mjs') != ''
+        run: node scripts/smoke-desktop.mjs "${{ matrix.app }}" smoke-celestical.png celestical
+        shell: bash
       # Celestical Business, its own app from the same build (28/12/2026): its own name, icon, installers
       # (Celestical-Business-…) and update files (business*.yml). Skipped for a version of the app without it.
       - if: hashFiles('electron-builder.business.cjs') != ''
         run: npx electron-builder ${{ matrix.target }} --config electron-builder.business.cjs --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - if: hashFiles('electron-builder.business.cjs') != ''
+        run: node scripts/smoke-desktop.mjs "${{ matrix.business }}" smoke-business.png business
+        shell: bash
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-${{ runner.os }}
+          retention-days: 3
+          path: smoke-*.png
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: celestical-${{ runner.os }}
@@ -106,8 +127,10 @@ jobs:
     needs: [check, build]
     runs-on: ubuntu-latest
     steps:
+      # the installers only: the smoke-* pictures stay with the run
       - uses: actions/download-artifact@v4
         with:
+          pattern: celestical-*
           path: out
           merge-multiple: true
       - name: Publish
